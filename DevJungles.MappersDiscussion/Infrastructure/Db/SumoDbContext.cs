@@ -10,6 +10,9 @@ public class SumoDbContext : DbContext
     public DbSet<WrestlerEntity> Wrestlers => Set<WrestlerEntity>();
     public DbSet<TournamentEntity> Tournaments => Set<TournamentEntity>();
     public DbSet<BoutEntity> Bouts => Set<BoutEntity>();
+    public DbSet<PromotionEntity> Promotions => Set<PromotionEntity>();
+    public DbSet<StableEntity> Stables => Set<StableEntity>();
+    public DbSet<BanzukeEntity> Banzukes => Set<BanzukeEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -18,6 +21,11 @@ public class SumoDbContext : DbContext
             e.HasKey(x => x.Id);
             e.Property(x => x.Shikona).IsRequired();
             e.HasIndex(x => x.Shikona).IsUnique();
+
+            e.HasOne(x => x.Mentor)
+                .WithMany(x => x.Proteges)
+                .HasForeignKey(x => x.MentorId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         modelBuilder.Entity<TournamentEntity>(e =>
@@ -48,6 +56,51 @@ public class SumoDbContext : DbContext
                 .WithMany()
                 .HasForeignKey(x => x.WinnerId)
                 .OnDelete(DeleteBehavior.NoAction);
+        });
+
+        modelBuilder.Entity<PromotionEntity>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Name).IsRequired();
+            e.HasMany(x => x.Tournaments)
+                .WithOne()
+                .HasForeignKey("PromotionId")
+                .OnDelete(DeleteBehavior.Cascade);
+            e.HasMany(x => x.Wrestlers)
+                .WithOne()
+                .HasForeignKey("PromotionId")
+                .OnDelete(DeleteBehavior.Cascade);
+            e.HasMany(x => x.Stables)
+                .WithOne(x => x.Promotion)
+                .HasForeignKey(x => x.PromotionId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<StableEntity>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Name).IsRequired();
+            e.HasMany(x => x.Wrestlers)
+                .WithOne()
+                .HasForeignKey("StableId")
+                .OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.Promotion)
+                .WithMany(x => x.Stables)
+                .HasForeignKey(x => x.PromotionId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<BanzukeEntity>(e =>
+        {
+            e.HasKey(x => new { x.TournamentId, x.WrestlerId });
+            e.HasOne(x => x.Tournament)
+                .WithMany()
+                .HasForeignKey(x => x.TournamentId)
+                .OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.Wrestler)
+                .WithMany()
+                .HasForeignKey(x => x.WrestlerId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
