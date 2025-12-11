@@ -9,4 +9,8 @@ public class WrestlerEntity
 
     public ICollection<BoutEntity> EastBouts { get; set; } = new List<BoutEntity>();
     public ICollection<BoutEntity> WestBouts { get; set; } = new List<BoutEntity>();
+
+    public Guid? MentorId { get; set; }
+    public WrestlerEntity? Mentor { get; set; }
+    public ICollection<WrestlerEntity> Proteges { get; set; } = new List<WrestlerEntity>();
 }
