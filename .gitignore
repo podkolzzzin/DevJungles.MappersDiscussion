@@ -1,0 +1,47 @@
+# .NET build folders
+bin/
+obj/
+
+# NuGet
+*.nupkg
+*.snupkg
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.ide/
+
+# Rider
+/.idea/
+*.iml
+
+# ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# EF Core and local databases
+*.db
+*.sqlite
+
+# Local appsettings
+appsettings*.Local.json
+appsettings*.Development.json
+
+# Logs
+*.log
+
+# JetBrains Rider caches
+/.idea/
+/_ReSharper.Caches/
+
+# Ignore package folders
+/packages/
+
+# Ignore published output
+publish/
+
+# Other
+*.DS_Store
+
+# Keep any previously tracked entries
